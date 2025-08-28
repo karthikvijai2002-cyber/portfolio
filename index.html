@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karthik V | Portfolio</title>
+  <meta name="description" content="Karthik V – CSBS graduate. Projects: CareMate (Multiple Disease Prediction), Weather App. Skills: Java, Python, Networking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --muted: #9aa4b2;
+      --text: #e6ebf2;
+      --brand: #6ea8fe;
+      --accent: #a1ffce;
+      --border: #1f2937;
+      --chip: #1c2434;
+      --glow: 0 8px 30px rgba(110,168,254,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(110,168,254,.15), transparent 40%),
+                  radial-gradient(900px 600px at 10% 110%, rgba(161,255,206,.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px; }
+    .nav {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(140%) blur(8px);
+      background: rgba(11,15,23,.6); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: var(--brand); }
+    .nav a { color: var(--muted); font-weight: 600; padding: 10px 12px; border-radius: 10px; }
+    .nav a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; padding: 72px 0; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    .tag { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); color: var(--muted); border-radius: 999px; background: rgba(255,255,255,.03); }
+    .h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 14px 0 12px; font-weight: 800; letter-spacing: -.02em; }
+    .lead { color: var(--muted); font-size: clamp(16px, 2.3vw, 18px); }
+    .cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); font-weight: 700; }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), #8ad0ff); color: #0b1020; box-shadow: var(--glow); border: none; }
+    .btn:hover { transform: translateY(-1px); transition: .15s ease; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .card + .card { margin-top: 0; }
+    @media (min-width: 720px) {
+      .card.span-6 { grid-column: span 6; }
+      .card.span-4 { grid-column: span 4; }
+      .card.span-8 { grid-column: span 8; }
+    }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p { color: var(--muted); margin-top: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { padding: 8px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--border); color: #cbd5e1; font-size: 13px; }
+
+    .section-title { font-size: 24px; margin: 36px 0 14px; font-weight: 800; letter-spacing: .2px; }
+
+    .footer { margin-top: 48px; padding: 30px 0 60px; color: var(--muted); border-top: 1px solid var(--border); text-align: center; }
+
+    .avatar {
+      height: 260px; border-radius: 22px; border: 1px solid var(--border);
+      background: radial-gradient(400px 200px at 70% 0%, rgba(108,255,214,.15), transparent 40%),
+                  linear-gradient(160deg, #0f1524, #0c1220);
+      display: grid; place-items: center; font-weight: 800; color: #9bbcff; letter-spacing: 1px;
+    }
+    .small { font-size: 13px; color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">KARTHIK<span>•V</span></div>
+      <nav class="links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#certs">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero">
+    <div>
+      <span class="tag">CSBS Graduate • Chennai, India</span>
+      <h1 class="h1">Building clean UIs and data-driven apps</h1>
+      <p class="lead">I'm <strong>Karthik V</strong>, a Computer Science and Business Systems graduate focusing on <strong>Java</strong>, <strong>Python</strong>, and <strong>Networking</strong>. I enjoy turning ideas into fast, reliable products.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:karthikvijai2002@gmail.com">Email Me</a>
+        <a class="btn" href="tel:+917200483286">Call: +91 72004 83286</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://linkedin.com/in/Karthik-v-00b316303">LinkedIn</a>
+        <a class="btn" href="#projects">View Projects ↓</a>
+      </div>
+      <p class="small" style="margin-top:10px;">Actively learning Python Full Stack • Open to roles in Software / Data / Networking</p>
+    </div>
+    <div class="avatar">
+      <div>
+        <div style="font-size:52px; line-height:1;">KV</div>
+        <div class="small mono">Portfolio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="card-grid">
+      <article class="card span-8">
+        <h3>CareMate — Multiple Disease Prediction (ML)</h3>
+        <p>Predicts conditions such as diabetes, heart disease, and kidney disease from cleaned healthcare datasets. Built with a simple UI for symptom input and results visualization.</p>
+        <ul>
+          <li>Data processing & feature engineering for accuracy</li>
+          <li>Modeling workflow: train/validate/test with metrics tracking</li>
+          <li>Frontend for inputs and clear result display</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">Scikit-learn</span>
+          <span class="chip">Streamlit/Flask</span>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h3>Weather App Management</h3>
+        <p>Real-time weather updates with 7-day forecasts, location search/GPS, °C/°F toggle, alerts & notifications, and offline cache.</p>
+        <div class="chips">
+          <span class="chip">JavaScript</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">PWA</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="card-grid">
+      <div class="card span-6">
+        <h3>Programming</h3>
+        <div class="chips">
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL (basics)</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h3>Networking</h3>
+        <div class="chips">
+          <span class="chip">Routing & Switching</span>
+          <span class="chip">Subnetting</span>
+          <span class="chip">OSI/TCP-IP</span>
+          <span class="chip">CCNA (pursuing)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="card-grid">
+      <div class="card span-8">
+        <h3>PANIMALAR Engineering College — B.Tech CSBS</h3>
+        <p class="small">Chennai, Tamil Nadu • 2021 – 2025 • CGPA: 6.88</p>
+      </div>
+      <div class="card span-4">
+        <h3>Bhaktavatsalam CBSE School</h3>
+        <p class="small">HSC — 70% (2020 – 2021)</p>
+        <p class="small">SSLC — 60% (2018 – 2019)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Interests -->
+  <section id="certs" class="container">
+    <h2 class="section-title">Certifications & Interests</h2>
+    <div class="card-grid">
+      <div class="card span-6">
+        <h3>Certification</h3>
+        <p>Data Science Assessment — <strong>NASSCOM</strong></p>
+        <p class="small">Demonstrated fundamentals in analytics, statistics, and ML concepts for real-world applications.</p>
+      </div>
+      <div class="card span-6">
+        <h3>Interests</h3>
+        <div class="chips">
+          <span class="chip">Cisco CCNA</span>
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Front-end UI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <h2 class="section-title">Contact</h2>
+    <div class="card">
+      <p>Feel free to reach out for opportunities or collaborations.</p>
+      <div class="chips">
+        <a class="chip" href="mailto:karthikvijai2002@gmail.com">karthikvijai2002@gmail.com</a>
+        <a class="chip" href="tel:+917200483286">+91 72004 83286</a>
+        <a class="chip" target="_blank" rel="noreferrer" href="https://linkedin.com/in/Karthik-v-00b316303">LinkedIn</a>
+      </div>
+      <p class="small" style="margin-top:12px;">Prefer WhatsApp? Ping the number above and I'll get back.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div>© <span id="y"></span> Karthik V • Built with ❤️</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
